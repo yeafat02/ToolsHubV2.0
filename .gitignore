@@ -1,0 +1,34 @@
+# Java class files
+*.class
+
+# Package directories
+bin/
+out/
+build/
+
+# Maven / Gradle
+target/
+.gradle/
+
+# IntelliJ IDEA
+*.iml
+.idea/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# JavaFX local files
+*.log
+
+# Temporary files
+*.tmp
+*~

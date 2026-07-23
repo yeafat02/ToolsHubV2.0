@@ -1,0 +1,28 @@
+{
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-21",
+            "path": "C:\\Program Files\\Java\\jdk-21.0.10",
+            "default": true
+        }
+    ],
+    "java.project.sourcePaths": [
+        "src"
+    ],
+    "java.project.outputPath": "out/classes",
+    "java.project.referencedLibraries": [
+        "lib/pdfbox-app-3.0.5.jar",
+        "lib/javafx21/lib/javafx.base.jar",
+        "lib/javafx21/lib/javafx.graphics.jar",
+        "lib/javafx21/lib/javafx.controls.jar",
+        "lib/javafx21/lib/javafx.fxml.jar",
+        "lib/javafx21/lib/javafx.swing.jar"
+    ],
+    "java.debug.settings.onBuildFailureProceed": false,
+    "code-runner.ignoreSelection": true,
+    "code-runner.fileDirectoryAsCwd": false,
+    "code-runner.runInTerminal": true,
+    "code-runner.executorMap": {
+        "java": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \"$workspaceRoot/tools/run.ps1\""
+    }
+}

@@ -3,10 +3,17 @@ package app;
 import com.keycombiner.controller.KeyCombinerController;
 import com.keycombiner.model.KeyCombinerModel;
 import com.keycombiner.view.KeyCombinerView;
+import com.pdfqrtemplate.controller.PdfQrTemplateController;
+import com.pdfqrtemplate.model.PdfQrTemplateModel;
+import com.pdfqrtemplate.view.PdfQrTemplateView;
 import controller.ConverterController;
 import model.PDFConverterModel;
 import util.IconLoader;
 import view.ConverterView;
+
+import javafx.application.Platform;
+import javafx.embed.swing.JFXPanel;
+import javafx.scene.Scene;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -49,20 +56,44 @@ public class Launcher {
             tabs.setForeground(TEXT);
             tabs.addTab("Key Combiner", kcPanel);
             tabs.addTab("PDF -> PNG", pdfPanel);
+            addPdfQrTemplateTab(tabs);
             tabs.addTab("About", buildAboutPanel());
 
             JFrame frame = new JFrame("ZZTL Tools Hub");
             frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
             frame.setContentPane(tabs);
-            frame.setSize(760, 480);
-            frame.setMinimumSize(new Dimension(720, 440));
+            Rectangle usableScreen = GraphicsEnvironment
+                    .getLocalGraphicsEnvironment().getMaximumWindowBounds();
+            int width = Math.min(900, (int) (usableScreen.width * 0.94));
+            int height = Math.min(520, (int) (usableScreen.height * 0.90));
+            frame.setSize(width, height);
+            frame.setMinimumSize(new Dimension(
+                    Math.min(760, width), Math.min(460, height)));
             frame.setLocationRelativeTo(null);
 
             try {
-                frame.setIconImages(IconLoader.loadSwing("app"));
+                java.util.List<Image> appIcons = IconLoader.loadSwing("app");
+                frame.setIconImages(appIcons);
+                if (!appIcons.isEmpty()
+                        && Taskbar.isTaskbarSupported()
+                        && Taskbar.getTaskbar().isSupported(Taskbar.Feature.ICON_IMAGE)) {
+                    Taskbar.getTaskbar().setIconImage(appIcons.get(appIcons.size() - 1));
+                }
             } catch (Throwable ignored) {}
 
             frame.setVisible(true);
+        });
+    }
+
+    private static void addPdfQrTemplateTab(JTabbedPane tabs) {
+        JFXPanel javaFxPanel = new JFXPanel();
+        tabs.addTab("PDF QR Template", javaFxPanel);
+
+        Platform.runLater(() -> {
+            PdfQrTemplateView view = new PdfQrTemplateView();
+            PdfQrTemplateModel model = new PdfQrTemplateModel();
+            new PdfQrTemplateController(model, view);
+            javaFxPanel.setScene(new Scene(view));
         });
     }
 

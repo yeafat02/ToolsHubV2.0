@@ -19,8 +19,11 @@ target/
 .classpath
 .settings/
 
-# VS Code
-.vscode/
+# Share the VS Code build and launch setup with the project
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
 
 # OS files
 .DS_Store

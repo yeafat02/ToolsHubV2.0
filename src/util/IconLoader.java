@@ -3,6 +3,8 @@ package util;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.InputStream;
 import java.util.ArrayList;
@@ -21,7 +23,8 @@ public final class IconLoader {
             String resourcePath = "icons/" + baseName + "-" + size + ".png";
             try (InputStream in = classLoader.getResourceAsStream(resourcePath)) {
                 if (in != null) {
-                    images.add(ImageIO.read(in));
+                    BufferedImage source = ImageIO.read(in);
+                    if (source != null) images.add(scale(source, size));
                     continue;
                 }
             } catch (Exception ignore) {}
@@ -29,14 +32,29 @@ public final class IconLoader {
             try {
                 File file = new File("icons", baseName + "-" + size + ".png");
                 if (file.isFile()) {
-                    ImageIcon icon = new ImageIcon(file.getAbsolutePath());
-                    if (icon.getIconWidth() > 0) {
-                        images.add(icon.getImage());
-                    }
+                    BufferedImage source = ImageIO.read(file);
+                    if (source != null) images.add(scale(source, size));
                 }
             } catch (Exception ignore) {}
         }
 
         return images;
+    }
+
+    private static BufferedImage scale(BufferedImage source, int size) {
+        BufferedImage scaled = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        var graphics = scaled.createGraphics();
+        try {
+            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+                    RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+            graphics.setRenderingHint(RenderingHints.KEY_RENDERING,
+                    RenderingHints.VALUE_RENDER_QUALITY);
+            graphics.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+            graphics.drawImage(source, 0, 0, size, size, null);
+        } finally {
+            graphics.dispose();
+        }
+        return scaled;
     }
 }

@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch ToolsHub V2.0",
+            "request": "launch",
+            "mainClass": "app.Launcher",
+            "javaExec": "C:\\Program Files\\Java\\jdk-21.0.10\\bin\\java.exe",
+            "cwd": "${workspaceFolder}",
+            "preLaunchTask": "Build ToolsHub V2.0 (Java 21)",
+            "modulePaths": [
+                "${workspaceFolder}/lib/javafx21/lib"
+            ],
+            "classPaths": [
+                "${workspaceFolder}/out/classes",
+                "${workspaceFolder}/lib/pdfbox-app-3.0.5.jar"
+            ],
+            "vmArgs": "--add-modules javafx.controls,javafx.fxml,javafx.swing -Djava.library.path=\"${workspaceFolder}/lib/javafx21/bin\"",
+            "console": "integratedTerminal"
+        }
+    ]
+}
